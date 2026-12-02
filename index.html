@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Maximiliano Pilla | Desarrollador Web</title>
+<meta name="description" content="Portfolio de Maximiliano Gabriel Pilla, desarrollador web (React, TypeScript, Supabase, n8n). Proyectos LogiCarga y TrackHabits.">
+<link rel="preload" href="fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="assets/foto.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+<header class="top">
+ <div class="wrap">
+  <nav aria-label="Principal"><a href="#sobre-mi">Sobre mí</a><a href="#proyectos">Proyectos</a><a href="#contacto">Contacto</a></nav>
+  <div class="hero">
+   <img src="assets/foto.png" alt="Retrato de Maximiliano Pilla" width="190" height="190">
+   <div>
+    <h1>Maximiliano Gabriel Pilla</h1>
+    <p class="role">Desarrollador Web</p>
+    <p>Estudiante de último año de Desarrollo de Software. Construyo aplicaciones con React y Supabase, y automatizo tareas repetitivas con n8n.</p>
+    <div class="btns">
+     <a class="btn pri" href="#proyectos">Ver proyectos</a>
+     <a class="btn sec" href="assets/CV_Maximiliano_Pilla.pdf" download>Descargar CV</a>
+     <a class="btn sec" href="https://github.com/Maxi2626" rel="noopener">GitHub</a>
+    </div>
+   </div>
+  </div>
+ </div>
+ <div class="stripe"></div>
+</header>
+
+<main id="main">
+<section id="sobre-mi">
+ <div class="wrap">
+  <h2>Sobre mí</h2>
+  <div class="about">
+   <div>
+    <p>Soy de Costa Sacate, Córdoba, y estoy cursando el último año de la Tecnicatura Superior en Desarrollo de Software en el Instituto Superior Villa del Rosario. Si apruebo todo, me recibo a fin de año.</p>
+    <p>Me interesa que el software resuelva un problema real: que una empresa de transporte tenga sus remitos y vencimientos en un solo lugar, o que registrar un hábito dispare solo un registro y un resumen por mail.</p>
+    <p>Antes de programar trabajé como albañil y como guardia. De ahí vienen mi responsabilidad, mi puntualidad y el hábito de terminar lo que empiezo. Busco mi primera oportunidad profesional para aportar a un equipo y seguir aprendiendo.</p>
+   </div>
+   <div class="skills">
+    <div><h3>Frontend</h3><ul class="chips"><li>React</li><li>TypeScript</li><li>Vite</li><li>Tailwind CSS</li><li>TanStack</li><li>shadcn/ui</li><li>HTML y CSS</li></ul></div>
+    <div><h3>Backend y datos</h3><ul class="chips"><li>Supabase</li><li>PostgreSQL</li><li>Seguridad por usuario (RLS)</li></ul></div>
+    <div><h3>Automatización e IA</h3><ul class="chips"><li>n8n</li><li>Google Sheets</li><li>Gmail</li><li>Gemini API</li></ul></div>
+    <div><h3>Herramientas</h3><ul class="chips"><li>Git y GitHub</li><li>Vercel</li><li>Lovable</li><li>Testing de software</li></ul></div>
+    <div><h3>Idiomas</h3><ul class="chips"><li>Español nativo</li><li>Inglés intermedio</li></ul></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="proyectos" class="projects">
+ <div class="wrap">
+  <h2>Proyectos</h2>
+
+  <article class="proj" aria-labelledby="lc">
+   <div>
+    <h3 id="lc">LogiCarga</h3>
+    <p class="tag">Proyecto principal, en equipo</p>
+    <p>Plataforma para empresas de transporte de carga. El administrador gestiona choferes, remitos, gastos y pagos; cada chofer ve sus propios remitos y pagos.</p>
+    <ul class="feat">
+     <li>Control de vencimientos de ITV, carnet y sicofísico.</li>
+     <li>Remitos con estados: asignado, en tránsito y entregado.</li>
+     <li>Asistente que responde consultas sobre los datos de la empresa.</li>
+    </ul>
+    <p class="stack"><strong>Tecnologías:</strong> React 18, TypeScript, Vite, Tailwind CSS, shadcn/ui, React Router.</p>
+    <p class="note">Es un prototipo de frontend: los datos viven en memoria, sin base de datos.</p>
+    <div class="btns" style="margin-top:18px">
+     <a class="btn fill" href="https://logicarga.vercel.app/" rel="noopener">Ver demo</a>
+     <a class="btn dark" href="https://github.com/Maxi2626/logicarga" rel="noopener">Ver código</a>
+    </div>
+   </div>
+   <div>
+    <div class="tabs" role="tablist" aria-label="Pantallas de LogiCarga">
+     <button role="tab" aria-selected="true" data-i="0">Remitos</button>
+     <button role="tab" aria-selected="false" data-i="1">Choferes</button>
+     <button role="tab" aria-selected="false" data-i="2">Gastos</button>
+     <button role="tab" aria-selected="false" data-i="3">Vista del chofer</button>
+    </div>
+    <div class="frame"><img id="lc-img" src="assets/lc-admin-remitos.webp" width="1440" height="900" alt="Pantalla de remitos de LogiCarga"></div>
+    <p class="cap" id="lc-cap" aria-live="polite">Remitos con su estado, chofer y monto.</p>
+   </div>
+  </article>
+
+  <article class="proj" aria-labelledby="th">
+   <div>
+    <h3 id="th">TrackHabits</h3>
+    <p class="tag">Proyecto de automatización, en equipo</p>
+    <p>App de seguimiento de hábitos con inicio de sesión, rachas y un asistente de IA. Cada vez que completás un hábito, un flujo de n8n lo registra solo, y todos los lunes llega un resumen semanal por mail.</p>
+    <ul class="feat">
+     <li>Hábito completado: la app avisa a n8n, que lo guarda en Google Sheets.</li>
+     <li>Lunes 9:00: n8n lee la planilla, arma el resumen de 7 días y lo envía por Gmail.</li>
+     <li>Supabase con seguridad por usuario (RLS) y asistente con Gemini.</li>
+    </ul>
+    <p class="stack"><strong>Tecnologías:</strong> TanStack Start, React 19, TypeScript, Tailwind 4, Supabase, n8n, Google Sheets, Gmail, Gemini.</p>
+    <p class="note">Las pantallas de Estadísticas y Perfil siguen en desarrollo.</p>
+    <div class="btns" style="margin-top:18px">
+     <a class="btn fill" href="https://habit-glow-compass.lovable.app" rel="noopener">Ver demo</a>
+     <a class="btn dark" href="https://github.com/Maxi2626/TrackHabits" rel="noopener">Ver código</a>
+    </div>
+   </div>
+   <div>
+    <div class="frame"><img src="assets/th-dashboard.webp" width="873" height="342" alt="Panel principal de TrackHabits con la lista de hábitos"></div>
+    <p class="cap">La app: el hábito que se marca dispara la automatización.</p>
+    <div class="flow">
+     <div class="flow2">
+      <figure><img src="assets/th-n8n-registro.webp" width="766" height="229" alt="Flujo de n8n que registra cada hábito"><figcaption>Flujo 1: recibe el hábito y lo registra.</figcaption></figure>
+      <figure><img src="assets/th-n8n-reporte.webp" width="968" height="265" alt="Flujo de n8n del reporte semanal"><figcaption>Flujo 2: arma y envía el resumen.</figcaption></figure>
+     </div>
+     <figure><img src="assets/th-google-sheet.webp" width="1178" height="90" alt="Planilla de Google Sheets con hábitos registrados"><figcaption>El registro en Google Sheets.</figcaption></figure>
+     <figure><img src="assets/th-mail-reporte.webp" width="552" height="297" alt="Mail con el resumen semanal de hábitos"><figcaption>El resumen que llega por mail cada lunes.</figcaption></figure>
+    </div>
+   </div>
+  </article>
+ </div>
+</section>
+
+<section id="contacto" class="contact">
+ <div class="wrap">
+  <h2>Contacto</h2>
+  <p>Estoy buscando mi primera oportunidad como desarrollador web. Si tenés una búsqueda o querés ver algo más de mi trabajo, escribime.</p>
+  <ul>
+   <li><a href="mailto:mg.pilla.13@gmail.com">mg.pilla.13@gmail.com</a></li>
+   <li><a href="https://www.linkedin.com/in/maximiliano-gabriel-pilla/" rel="noopener">LinkedIn: maximiliano-gabriel-pilla</a></li>
+   <li><a href="https://github.com/Maxi2626" rel="noopener">GitHub: Maxi2626</a></li>
+   <li><a href="assets/CV_Maximiliano_Pilla.pdf" download>Descargar CV (PDF)</a></li>
+  </ul>
+ </div>
+</section>
+</main>
+<footer><div class="wrap">Maximiliano Gabriel Pilla · Costa Sacate, Córdoba, Argentina</div></footer>
+
+<script>
+(function(){
+ var shots=[
+  ["assets/lc-admin-remitos.webp","Pantalla de remitos de LogiCarga","Remitos con su estado, chofer y monto."],
+  ["assets/lc-admin-choferes.webp","Pantalla de choferes de LogiCarga","Choferes con alertas de vencimiento de ITV, carnet y sicofísico."],
+  ["assets/lc-admin-gastos.webp","Pantalla de gastos de LogiCarga","Gastos del viaje por categoría, con filtros por chofer y remito."],
+  ["assets/lc-chofer-panel.webp","Panel del chofer en LogiCarga","Lo que ve cada chofer: sus remitos y sus pagos."]];
+ var img=document.getElementById("lc-img"),cap=document.getElementById("lc-cap"),tabs=[].slice.call(document.querySelectorAll(".tabs button"));
+ function sel(i){tabs.forEach(function(b,k){b.setAttribute("aria-selected",k===i)});img.src=shots[i][0];img.alt=shots[i][1];cap.textContent=shots[i][2]}
+ tabs.forEach(function(b,i){b.addEventListener("click",function(){sel(i)});b.addEventListener("keydown",function(e){var n=e.key==="ArrowRight"?i+1:e.key==="ArrowLeft"?i-1:null;if(n===null)return;n=(n+tabs.length)%tabs.length;sel(n);tabs[n].focus()})});
+})();
+</script>
+</body>
+</html>
